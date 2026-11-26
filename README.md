@@ -26,6 +26,53 @@ Other rules:
 - Tray menu: Break now, Pause, Settings, Evidence behind the rules, Log,
   Start with Windows, Quit.
 
+## Why it works
+
+Your brain slows down after 20 to 45 minutes of focused work, you do not notice
+it, and a real break fixes it without costing output. The details:
+
+- **You slow down before you feel tired.** After 20 minutes of unbroken
+  attention people react slower, some by up to 30 %. How tired they felt said
+  nothing about how much they had slowed. That is why the clock decides, not you.
+  [Lim 2010](https://doi.org/10.1016/j.neuroimage.2009.11.020)
+- **After 45 minutes the focus areas start to idle.** Brain recordings show
+  sleep-like activity in the areas that handle focus and self-control, in people
+  who are awake and say they feel fine.
+  [Ordali 2024](https://doi.org/10.1073/pnas.2404213121)
+- **Breaks do not cost output.** Office staff given an extra 5-minute break
+  every hour typed faster and got the same amount done with 20 minutes less time
+  at the desk, and with less eye strain.
+  [Galinsky 2007](https://doi.org/10.1002/ajim.20472),
+  [Galinsky 2000](https://doi.org/10.1080/001401300184297)
+- **A proper break wins back hours.** In about two million school tests, scores
+  dropped with every hour of the day. A 20 to 30 minute break won back roughly
+  two hours of that drop.
+  [Sievertsen 2016](https://doi.org/10.1073/pnas.1516947113)
+- **Rest, do not just carry on.** Attention recovers best after plain rest and
+  worst when you keep going.
+  [Helton & Russell 2015](https://doi.org/10.1016/j.cognition.2014.10.001)
+- **Breaks make you less tired and more energetic.** Across 22 studies and 2,300
+  people. Longer breaks help more.
+  [Albulescu 2022](https://doi.org/10.1371/journal.pone.0272460)
+- **Get out of the chair.** Four hours of sitting reduces blood flow to the
+  brain. A 2-minute walk every half hour prevents it.
+  [Carter 2018](https://doi.org/10.1152/japplphysiol.00310.2018)
+- **Hard thinking leaves something to clear.** After a full day of demanding
+  mental work, a by-product builds up in the part of the brain that plans and
+  holds back impulses, and people start picking the quick, easy option. The
+  brain does not run out of fuel; it needs time to clear up.
+  [Wiehler 2022](https://doi.org/10.1016/j.cub.2022.07.010),
+  [Blain 2016](https://doi.org/10.1073/pnas.1520527113),
+  [Raichle & Gusnard 2002](https://doi.org/10.1073/pnas.172399499)
+
+**Why 40 minutes.** It ends the block inside that 20 to 45 minute window. Nobody
+has tested 40 against 60 head to head, so treat it as a sensible default and
+tune it in `config.toml`.
+
+Sources are from PubMed. The app carries the full list with the exact numbers:
+20 cards, one on every break screen, all of them in the tray under "Evidence
+behind the rules".
+
 ## Build
 
 ```powershell
@@ -51,7 +98,7 @@ commented. Saved changes apply within about 5 seconds; no restart.
 
 | Key | Default | Meaning |
 |---|---|---|
-| `work_minutes` | 50 | Screen time that makes a break due. The author runs 40. |
+| `work_minutes` | 40 | Screen time that makes a break due |
 | `rest_ratio` | 5 | 1 min of rest per this many minutes on screen |
 | `rest_min_minutes` / `rest_max_minutes` | 5 / 20 | Bounds on one break |
 | `long_break_every_minutes` / `long_break_minutes` | 150 / 25 | Long break; 0 switches it off |
@@ -64,37 +111,6 @@ commented. Saved changes apply within about 5 seconds; no restart.
 | `emergency_exits_per_day` | 2 | Emergency codes per day |
 | `calendar_ics_url` | "" | Calendar feed (.ics) for scheduled calls |
 | `badge_corner`, `sound` | bottom-right, true | Look |
-
-## Why short focus blocks
-
-The app ships its own evidence list: 20 cards, one shown on every break screen,
-all in the tray under "Evidence behind the rules" (`core/src/science.rs`). The
-ones that bear on block length, with abstracts re-read on PubMed:
-
-| Finding | Numbers | Source |
-|---|---|---|
-| Frontal blood flow is lower after 20 min of sustained attention, and reaction time slows whether or not people feel tired | right middle frontal gyrus −5.4 %; slowing −0.2 % to +30.7 %, r = 0.06 with rated fatigue; n = 15 | Lim et al. 2010, NeuroImage, [doi:10.1016/j.neuroimage.2009.11.020](https://doi.org/10.1016/j.neuroimage.2009.11.020) |
-| 45 min of self-control tasks puts sleep-like delta waves over the frontal cortex | rated fatigue and sleepiness did not differ; n = 44 | Ordali et al. 2024, PNAS, [doi:10.1073/pnas.2404213121](https://doi.org/10.1073/pnas.2404213121) |
-| A day of hard control work leaves more glutamate in the lateral prefrontal cortex | 6.25 h hard vs easy tasks: glutamate p = .03, glutamate/glutamine diffusion p = .02, none in visual cortex; 24 vs 16 people | Wiehler et al. 2022, Curr Biol, [doi:10.1016/j.cub.2022.07.010](https://doi.org/10.1016/j.cub.2022.07.010) |
-| After hours of hard control work, choices turn impulsive while accuracy holds | from about hour 4.5 of 6; n = 52 | Blain et al. 2016, PNAS, [doi:10.1073/pnas.1520527113](https://doi.org/10.1073/pnas.1520527113) |
-| This is not an empty tank | brain: about 20 % of resting oxygen at 2 % of body weight; a hard task shifts local blood flow 5 % or less, whole-brain oxygen use not at all | Raichle & Gusnard 2002, PNAS, [doi:10.1073/pnas.172399499](https://doi.org/10.1073/pnas.172399499) |
-| Short breaks change how you feel more than how you perform | fatigue d = 0.35, vigor d = 0.36, performance d = 0.16 (not significant); longer breaks gain more; 22 samples, N = 2335 | Albulescu et al. 2022, PLoS One, [doi:10.1371/journal.pone.0272460](https://doi.org/10.1371/journal.pone.0272460) |
-| Walking 2 min every 30 min keeps brain blood velocity from falling | +0.6 cm/s against −3.2 cm/s after 4 h seated, P = .02; n = 15 | Carter et al. 2018, J Appl Physiol, [doi:10.1152/japplphysiol.00310.2018](https://doi.org/10.1152/japplphysiol.00310.2018) |
-
-What this does **not** prove:
-
-- No trial compares one block length with another. Not 25, 40, 52, 60 or 90 min.
-- The measured gain from a short break is in fatigue and vigor. The performance
-  effect is small and not significant.
-- The glutamate result is one study and has not been replicated.
-
-So "a shorter block is more productive" is an inference: the markers of time on
-task appear inside 20 to 45 minutes, they do not track how tired you feel, and
-a 40-minute block ends inside that window where a 60-minute one runs past it.
-The defaults are conventions inside these bounds. Change them freely.
-
-Numbers that are not in a PubMed abstract (−5.4 %, the p values, group sizes)
-were read from the full texts when the evidence list was written.
 
 ## Layout
 

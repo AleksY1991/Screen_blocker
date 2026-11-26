@@ -844,7 +844,7 @@ fn preview(dir: &Path) -> std::io::Result<()> {
         canvas.save_png(&dir.join(name))?;
     }
 
-    let normal = BreakFacts { left: 581, total: 600, back_at: "14:32", on_task: 3000, long_every: None, load: None };
+    let normal = BreakFacts { left: 461, total: 480, back_at: "14:32", on_task: 2400, long_every: None, load: None };
     for (i, card) in science::CARDS.iter().enumerate() {
         let view = cover_view(&normal, card, exit_line("K7Q2MX", 2));
         let canvas = Canvas::new(1920, 1080);
@@ -852,7 +852,7 @@ fn preview(dir: &Path) -> std::io::Result<()> {
         canvas.save_png(&dir.join(format!("cover-card-{:02}.png", i + 1)))?;
     }
     // A long break late in the day, on a small screen, with no exits left.
-    let late = BreakFacts { left: 1437, total: 1500, back_at: "17:05", on_task: 3000, long_every: Some(150), load: Some((5.2, 4.5)) };
+    let late = BreakFacts { left: 1437, total: 1500, back_at: "17:05", on_task: 2400, long_every: Some(150), load: Some((5.2, 4.5)) };
     let view = cover_view(&late, science::card(5), exit_line("", 0));
     let canvas = Canvas::new(1366, 768);
     paint::draw_cover(canvas.dc, canvas.w, canvas.h, &view, true);

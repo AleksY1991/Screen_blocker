@@ -50,7 +50,7 @@ pub struct Rules {
 impl Default for Rules {
     fn default() -> Self {
         Rules {
-            work_secs: 50 * 60,
+            work_secs: 40 * 60,
             rest_ratio: 5,
             rest_min_secs: 5 * 60,
             rest_max_secs: 20 * 60,
@@ -689,10 +689,16 @@ mod tests {
         log: Vec<(u64, Event)>,
     }
 
-    /// The shipped rules, except that a finished break starts the next cycle
-    /// by itself. Most tests run whole cycles with nobody there to click.
+    /// The shipped rules with a 50-minute block. The arithmetic in these tests
+    /// is written for 3000 s; the shipped 40 minutes has its own test.
+    fn fifty() -> Rules {
+        Rules { work_secs: 50 * 60, ..Rules::default() }
+    }
+
+    /// The same, except that a finished break starts the next cycle by
+    /// itself. Most tests run whole cycles with nobody there to click.
     fn auto() -> Rules {
-        Rules { wait_for_start: false, ..Rules::default() }
+        Rules { wait_for_start: false, ..fifty() }
     }
 
     impl Sim {
@@ -783,6 +789,17 @@ mod tests {
         assert_eq!(until, started + 600);
         // No "1 min" badge: the seconds countdown replaces it.
         assert!(!sim.events().contains(&Event::Badge { units: 1 }));
+    }
+
+    #[test]
+    fn the_shipped_block_is_forty_minutes_and_earns_eight_of_rest() {
+        let mut sim = Sim::with(Rules::default());
+        sim.work(2400);
+        let (started, until, total) = sim.break_start();
+        assert_eq!(sim.time_of(&Event::Badge { units: 5 }), T0 + 2100);
+        assert_eq!(started, T0 + 2400);
+        assert_eq!(total, 480);
+        assert_eq!(until, started + 480);
     }
 
     #[test]
@@ -1126,7 +1143,7 @@ mod tests {
 
     #[test]
     fn a_finished_break_waits_for_the_user_and_counts_from_the_start() {
-        let mut sim = Sim::with(Rules::default());
+        let mut sim = Sim::with(fifty());
         sim.work(3000);
         let (_, until, _) = sim.break_start();
         sim.idle(600);
@@ -1152,7 +1169,7 @@ mod tests {
 
     #[test]
     fn a_long_wait_before_starting_counts_as_the_long_break() {
-        let mut sim = Sim::with(Rules::default());
+        let mut sim = Sim::with(fifty());
         sim.work(3000);
         // 600 s of break and 899 s of waiting: one second short of a long break.
         sim.idle(600 + 899);
@@ -1166,7 +1183,7 @@ mod tests {
 
     #[test]
     fn switching_the_wait_off_lets_a_waiting_cover_go() {
-        let mut sim = Sim::with(Rules::default());
+        let mut sim = Sim::with(fifty());
         sim.work(3000);
         sim.idle(600);
         assert!(matches!(sim.s.phase, Phase::Ready { .. }));

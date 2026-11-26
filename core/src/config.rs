@@ -34,7 +34,7 @@ pub struct Config {
 impl Default for Config {
     fn default() -> Self {
         Config {
-            work_minutes: 50,
+            work_minutes: 40,
             rest_ratio: 5,
             rest_min_minutes: 5,
             rest_max_minutes: 20,
@@ -76,7 +76,7 @@ pub const DEFAULT_TEXT: &str = r#"# Screen Blocker settings. Saved changes apply
 # frontal EEG after 45 min (Ordali 2024). No trial favours 25, 52 or 90.
 # For the sitting data use 30 with rest_ratio 6: 2-5 min of walking every
 # 30 min kept cerebral blood velocity from falling (Carter 2018, n = 15).
-work_minutes = 50
+work_minutes = 40
 
 # Rest earned: 1 minute per this many minutes of screen time.
 # Breaks of 10 min or less move fatigue (d = 0.35) and vigor (d = 0.36), not

@@ -832,7 +832,7 @@ mod tests {
         let directory = TestDir::new("settings");
         let mut model = Model::new(directory.0.clone(), false).unwrap();
         let start = Local::now();
-        assert_eq!(model.tick_at(&start, 0, false).status, "50m");
+        assert_eq!(model.tick_at(&start, 0, false).status, "40m");
 
         let mut settings = File::create(model.config_path()).unwrap();
         settings
@@ -869,7 +869,7 @@ mod tests {
         let cover = over.overlay.unwrap();
         assert!(cover.start && cover.exit_code.is_none());
         assert_eq!(cover.remaining, "Ready");
-        assert!(cover.back_at.contains("the next 50 min"));
+        assert!(cover.back_at.contains("the next 40 min"));
 
         // Ten idle minutes later the cover is still there and nothing was counted.
         let waiting = model.tick_at(&at(905), 0, false);
@@ -878,8 +878,8 @@ mod tests {
 
         let started = model.action_at(Action::Start, now + 905);
         assert!(started.overlay.is_none() && !started.beep);
-        assert_eq!(started.status, "50m");
-        assert_eq!(model.tick_at(&at(906), 0, false).status, "50m");
+        assert_eq!(started.status, "40m");
+        assert_eq!(model.tick_at(&at(906), 0, false).status, "40m");
         assert_eq!(model.sched.screen_secs, 1);
         let state = State::parse(&fs::read_to_string(directory.0.join("state.toml")).unwrap());
         assert_eq!((state.break_until, state.breaks_done), (0, 1));
