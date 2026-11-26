@@ -1,0 +1,4 @@
+/target
+/preview
+# The built exe with the user's own config.toml, state and log beside it.
+/dist

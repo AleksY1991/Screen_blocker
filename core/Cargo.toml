@@ -1,0 +1,14 @@
+[package]
+name = "sb-core"
+version = "0.1.0"
+edition = "2021"
+description = "Screen Blocker rules: scheduler, evidence, config, calendar parsing. No Windows calls."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+# Repeating calendar events and the time-zone database.
+rrule = "0.14"
+# Pinned: from 0.4.40 chrono links Windows through raw-dylib, which needs a
+# dlltool and assembler that the bare GNU toolchain on this machine lacks.
+chrono = "=0.4.39"
